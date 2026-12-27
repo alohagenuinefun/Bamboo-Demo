@@ -321,10 +321,10 @@ P.power = {
     const fmt = (e) => { const s = st(e); return s ? c.hass.formatEntityState ? c.hass.formatEntityState(s) : s.state : "--"; }; $("cp").textContent = fmt("sensor.port_engine_charge_state"); $("cs").textContent = fmt("sensor.starboard_engine_room_starboard_engine_charge_state");
     c.gen();
   },
-  /* one dot per line, speed follows the watts (same rule as the original flow card: 0.3 units/s per watt, 15 to 450) */
+  /* one dot per line, speed follows the watts (0.15 units/s per watt, 7.5 to 225: half the original flow card, Dec 27 2026) */
   run(c, f) {
     const L = (c.fl = c.fl || Object.fromEntries(Object.keys(F).map((k) => [k, { p: c.$("f-" + k), d: c.$("d-" + k), pos: null, v: 0, to: 0 }])));
-    for (const k in L) { const l = L[k], to = f[k] >= 5 ? Math.min(450, Math.max(15, f[k] * 0.3)) : 0; if (to && !l.to) l.v = to; l.to = to; }
+    for (const k in L) { const l = L[k], to = f[k] >= 5 ? Math.min(225, Math.max(7.5, f[k] * 0.15)) : 0; if (to && !l.to) l.v = to; l.to = to; }
     if (c.fr || matchMedia("(prefers-reduced-motion:reduce)").matches) return; let last = performance.now();
     const step = (now) => {
       if (!c.live() || !c.host.isConnected) { c.fr = 0; return; } c.fr = requestAnimationFrame(step); if (now - last < 15) return; const dt = Math.min(0.1, (now - last) / 1000); last = now;

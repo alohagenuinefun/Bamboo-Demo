@@ -9,7 +9,7 @@ float lo=atan(x,w),la=atan(y,length(vec2(x,w)));vec2 u=vec2(lo/6.2831853+.5,(.41
 vec3 g=texture2D(t,clamp(u,vec2(.0005),vec2(.9995))).rgb;g*=1.-.1*k;
 float l=dot(g,vec3(.3,.59,.11));vec3 ir=vec3(clamp((l-.08)*1.25,0.,1.))*vec3(.93,1.,.95);g=mix(g,ir,m.x);g*=m.y;gl_FragColor=vec4(g,1.);}`;
 let loaded = null, opened = false;
-const load = () => (loaded ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = new URL("mast.webp?v=1", import.meta.url).href; }));
+const load = () => (loaded ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = new URL("mast.webp?v=2", import.meta.url).href; }));
 class DemoCam extends HTMLElement {
   setConfig() {
     this.style.cssText = "display:block;width:100%;height:100%;position:relative;overflow:hidden;background:#10202c";

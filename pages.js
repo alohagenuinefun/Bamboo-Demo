@@ -660,3 +660,5 @@ class BambooSoftApp extends HTMLElement {
   }
 }
 if (!customElements.get("bamboo-soft-app")) customElements.define("bamboo-soft-app", BambooSoftApp);
+
+globalThis.BambooParts = { P, ringSvg, hrs, col, esc, press };

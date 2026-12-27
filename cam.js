@@ -26,7 +26,7 @@ class DemoCam extends HTMLElement {
     cv.onkeydown = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); this.free(); this.vp += d[0] * 34; this.vt += d[1] * 24; } };
     // the pad: a tap nudges, holding keeps it moving until you let go
     this.on = (e) => { const [x, y] = e.detail; if (!x && !y) { const w = this.padAt ? performance.now() - this.padAt : 999; clearTimeout(this.pt); this.pt = setTimeout(() => (this.pad = [0, 0]), Math.max(0, 200 - w)); return; } clearTimeout(this.pt); this.free(true); this.pad = [x, -y]; this.padAt = performance.now(); };
-    const first = !opened; opened = true; Promise.all([load(), new Promise((r) => setTimeout(r, first ? 4300 : 1500))]).then(([i]) => { this.start(i); }).catch(() => {});
+    const first = !opened; opened = true; Promise.all([load(), new Promise((r) => setTimeout(r, first ? 4300 : 3300))]).then(([i]) => { this.start(i); }).catch(() => {});
   }
   span() { const a = [...this.pts.values()]; return a.length === 2 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0; }
   deg() { return 2 * Math.atan(this.half()[1]) / RAD; }

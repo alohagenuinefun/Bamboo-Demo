@@ -321,16 +321,16 @@ P.power = {
     const fmt = (e) => { const s = st(e); return s ? c.hass.formatEntityState ? c.hass.formatEntityState(s) : s.state : "--"; }; $("cp").textContent = fmt("sensor.port_engine_charge_state"); $("cs").textContent = fmt("sensor.starboard_engine_room_starboard_engine_charge_state");
     c.gen();
   },
-  /* one dot per line, speed follows the watts (0.15 units/s per watt, 7.5 to 225: half the original flow card, Dec 27 2026) */
+  /* one dot per line; v is trips per second, set by the watts and not by the length of the line, so short lines do not race: 1.6 s a trip at 1500 W and up, 2.3 s at 900 W, 5.6 s at 250 W, 12 s at most */
   run(c, f) {
     const L = (c.fl = c.fl || Object.fromEntries(Object.keys(F).map((k) => [k, { p: c.$("f-" + k), d: c.$("d-" + k), pos: null, v: 0, to: 0 }])));
-    for (const k in L) { const l = L[k], to = f[k] >= 5 ? Math.min(225, Math.max(7.5, f[k] * 0.15)) : 0; if (to && !l.to) l.v = to; l.to = to; }
+    for (const k in L) { const l = L[k], to = f[k] >= 5 ? 1 / Math.min(12, Math.max(1.6, 1.6 * (1500 / f[k]) ** 0.7)) : 0; if (to && !l.to) l.v = to; l.to = to; }
     if (c.fr || matchMedia("(prefers-reduced-motion:reduce)").matches) return; let last = performance.now();
     const step = (now) => {
       if (!c.live() || !c.host.isConnected) { c.fr = 0; return; } c.fr = requestAnimationFrame(step); if (now - last < 15) return; const dt = Math.min(0.1, (now - last) / 1000); last = now;
       for (const k in L) {
         const l = L[k]; if (!l.to) { if (l.pos !== null) { l.pos = null; l.d.style.display = "none"; } continue; } if (!l.len) l.len = l.p.getTotalLength(); if (!l.len) continue;
-        const a = 32, z = l.len - 32; if (l.pos === null) { l.pos = a + Math.random() * (z - a); l.d.style.display = "block"; } l.v += (l.to - l.v) * (1 - Math.exp(-dt * 3)); l.pos += l.v * dt; if (l.pos > z) l.pos = a + ((l.pos - a) % (z - a));
+        const a = 32, z = l.len - 32; if (l.pos === null) { l.pos = a + Math.random() * (z - a); l.d.style.display = "block"; } l.v += (l.to - l.v) * (1 - Math.exp(-dt * 3)); l.pos += l.v * (z - a) * dt; if (l.pos > z) l.pos = a + ((l.pos - a) % (z - a));
         const q = l.p.getPointAtLength(l.pos); l.d.setAttribute("cx", q.x.toFixed(1)); l.d.setAttribute("cy", q.y.toFixed(1));
       }
     };

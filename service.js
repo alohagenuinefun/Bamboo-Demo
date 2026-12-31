@@ -1,5 +1,5 @@
 // Demo only: the Service page for all the gear, with made-up service records. It uses the real pages' own controls.
-import { S, set, GEAR, left, level, demoSay } from "./sim.js?v=52";
+import { S, set, GEAR, left, level, demoSay } from "./sim.js?v=53";
 const { P, ringSvg, hrs, col, esc, press } = globalThis.BambooParts;
 const word = (it, x) => { const a = Math.abs(x), u = it.unit === "days" ? (Math.round(a) === 1 ? "day" : "days") : "h"; return x < 0 ? `Overdue by ${hrs(a)} ${u}` : `Due in ${hrs(a)} ${u}`; };
 const when = (it, v) => (it.unit === "days" ? new Date(v * 864e5).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : `${hrs(v, 1)}\u00a0h`);
